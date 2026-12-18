@@ -1,0 +1,78 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "rex",
+  "title": "Rex",
+  "description": "See what the agents and programs in your Rex terminal panes are doing, and jump to the one that needs you.",
+  "icon": "icon.png",
+  "author": "mfwit",
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Developer Tools"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "agents",
+      "title": "Show Rex Agents",
+      "description": "List every Rex pane that reports a status and jump to it",
+      "mode": "view"
+    }
+  ],
+  "widgets": [
+    {
+      "name": "agent-activity",
+      "title": "Rex Agents",
+      "description": "Panes that are blocked, working or recently finished, most urgent first",
+      "interval": "1m",
+      "preferences": [
+        {
+          "name": "showIdle",
+          "type": "checkbox",
+          "required": false,
+          "title": "Activity",
+          "label": "Show Idle and Finished Panes",
+          "description": "Also list panes whose program is idle or done, after the blocked and working ones",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "usage",
+      "title": "Rex Usage",
+      "description": "How many panes need you, are working or have finished, and how many sessions are open",
+      "interval": "1m"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "rexPath",
+      "type": "textfield",
+      "required": false,
+      "title": "Rex CLI Path",
+      "description": "Full path to the rex executable. Leave empty to find it automatically.",
+      "placeholder": "/path/to/rex"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.16.1",
+    "@raycast/utils": "^2.3.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test tests/*.test.mts"
+  }
+}
