@@ -1,7 +1,7 @@
 import { Action, ActionPanel, Icon, List } from "@raycast/api";
 import { usePromise } from "@raycast/utils";
 import { stateIcon } from "./lib/appearance";
-import { errorMessage, fetchSnapshot, goToPane, openRex } from "./lib/rex";
+import { errorMessage, fetchSnapshot, jumpToPane, openRex } from "./lib/rex";
 import { AgentState, detailLine, relativeAge, sortAgents, STATE_ORDER, stateLabel } from "./lib/status";
 
 const SECTION_TITLE: Record<AgentState, string> = {
@@ -37,7 +37,7 @@ export default function Agents() {
                 ]}
                 actions={
                   <ActionPanel>
-                    <Action title="Go to Pane" icon={Icon.ArrowRight} onAction={() => goToPane(agent)} />
+                    <Action title="Go to Pane" icon={Icon.ArrowRight} onAction={() => jumpToPane(agent)} />
                     <Action
                       title="Refresh"
                       icon={Icon.ArrowClockwise}

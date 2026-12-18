@@ -1,6 +1,6 @@
 import { Action, ActionPanel, getPreferenceValues, Icon, launchCommand, LaunchType, Widget } from "@raycast/api";
 import { STATE_COLOR, stateIcon } from "../lib/appearance";
-import { goToPane, openRex } from "../lib/rex";
+import { jumpToPane, openRex } from "../lib/rex";
 import { relativeAge, rowTitle, sortAgents, stateLabel } from "../lib/status";
 import { useSnapshot } from "../lib/use-snapshot";
 
@@ -50,7 +50,7 @@ export default function AgentActivity() {
             accessories={short ? [{ text: { value: short, color: STATE_COLOR[agent.state] }, tooltip }] : []}
             actions={
               <ActionPanel>
-                <Action title="Go to Pane" icon={Icon.ArrowRight} onAction={() => goToPane(agent)} />
+                <Action title="Go to Pane" icon={Icon.ArrowRight} onAction={() => jumpToPane(agent)} />
                 <Action
                   title="Show All Rex Agents"
                   icon={Icon.List}

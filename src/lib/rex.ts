@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import { getPreferenceValues } from "@raycast/api";
+import { closeMainWindow, getPreferenceValues, showHUD } from "@raycast/api";
 import { AgentPane, StatusRecord, toAgentPane } from "./status";
 
 const execFileAsync = promisify(execFile);
@@ -154,6 +154,17 @@ export async function goToPane(pane: Pick<AgentPane, "sessionId" | "windowId" | 
     timeout: 8000,
   });
   await openRex();
+}
+
+/** The action behind "Go to Pane": get Raycast out of the way, then show the pane in Rex. */
+export async function jumpToPane(pane: Pick<AgentPane, "sessionId" | "windowId" | "blockId">): Promise<void> {
+  await closeMainWindow().catch(() => undefined);
+  try {
+    await goToPane(pane);
+  } catch (error) {
+    // Raycast's window is already closed, so a toast wouldn't be seen.
+    await showHUD(`Couldn't go to pane: ${errorMessage(error)}`).catch(() => undefined);
+  }
 }
 
 export async function openRex(): Promise<void> {
